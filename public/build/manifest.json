@@ -1,22 +1,22 @@
 {
   "resources/css/sldwp.css": {
-    "file": "assets/sldwp-BSRubJl2.css",
+    "file": "assets/sldwp-CKZmoflU.css",
     "src": "resources/css/sldwp.css",
     "isEntry": true
   },
   "resources/css/sldwp2.css": {
-    "file": "assets/sldwp2-CkiwA2lV.css",
+    "file": "assets/sldwp2-DabFQj5v.css",
     "src": "resources/css/sldwp2.css",
     "isEntry": true
   },
   "resources/js/app.jsx": {
-    "file": "assets/app-ChXWf4Nl.js",
+    "file": "assets/app-D5aNO1cU.js",
     "name": "app",
     "src": "resources/js/app.jsx",
     "isEntry": true
   },
   "resources/js/dashboard-chart.js": {
-    "file": "assets/dashboard-chart-DJ6RWv1Q.js",
+    "file": "assets/dashboard-chart-C8h8_aW2.js",
     "name": "dashboard-chart",
     "src": "resources/js/dashboard-chart.js",
     "isEntry": true

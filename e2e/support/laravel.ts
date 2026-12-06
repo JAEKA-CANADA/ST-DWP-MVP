@@ -16,7 +16,14 @@ export const LOG_FILE = resolve(root, 'storage/logs/laravel.log');
 export function artisan(...args: string[]): string {
   return execFileSync('php', ['artisan', ...args], {
     cwd: root,
-    env: process.env,
+    env: {
+      ...process.env,
+      APP_ENV: 'testing',
+      DB_CONNECTION: 'mysql',
+      DB_HOST: '127.0.0.1',
+      DB_PORT: '3306',
+      DB_DATABASE: 'sldwp_e2e',
+    },
     encoding: 'utf8',
     stdio: ['ignore', 'pipe', 'pipe'],
   });
@@ -62,6 +69,20 @@ export function resetDatabase(): void {
     }
   }
 
+  // Verify Laravel's actual database connection before any destructive command.
+  const verification = artisan(
+    'tinker',
+    "--execute=echo 'E2E_DATABASE=' . DB::connection()->getDatabaseName();",
+  );
+
+  if (!verification.includes('E2E_DATABASE=sldwp_e2e')) {
+    throw new Error(
+      'Safety check failed: Laravel did not verify the actual database as sldwp_e2e. ' +
+      'The database reset has been cancelled.',
+    );
+  }
+
+  console.log('Verified actual database connection: sldwp_e2e');
   // Explicitly load Laravel's testing environment.
   artisan(
     'migrate:fresh',
